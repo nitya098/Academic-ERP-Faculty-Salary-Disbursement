@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Deliverable #2: Database Design — Faculty Disburse Salary (6.4)</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 16mm 15mm;
+    }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #0f172a;
+      line-height: 1.45;
+      font-size: 10.5pt;
+      margin: 0;
+    }
+    .header {
+      border-bottom: 3px solid #1d4ed8;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 18pt;
+      color: #0f172a;
+    }
+    .header p {
+      margin: 4px 0 0;
+      color: #475569;
+      font-size: 10pt;
+    }
+    h2 {
+      color: #1e3a8a;
+      border-left: 4px solid #1d4ed8;
+      padding-left: 8px;
+      font-size: 13pt;
+      margin-top: 20px;
+      margin-bottom: 8px;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 10.8pt;
+      color: #0f172a;
+      margin: 12px 0 6px;
+      page-break-after: avoid;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 14px;
+      font-size: 9.2pt;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-weight: 700;
+    }
+    pre {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 10px;
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-size: 8.3pt;
+      line-height: 1.38;
+      white-space: pre-wrap;
+      word-break: break-word;
+      page-break-inside: avoid;
+    }
+    .diagram-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 10px;
+      text-align: center;
+      margin: 10px 0 14px;
+      page-break-inside: avoid;
+    }
+    .page-break {
+      page-break-before: always;
+    }
+    code {
+      font-family: Consolas, monospace;
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-size: 9pt;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Deliverable #2: Database Design — Academic ERP (Slice 6.4)</h1>
+    <p>
+      <strong>Problem Statement 6.4:</strong> Faculty Disburse Salary &nbsp;|&nbsp;
+      <strong>Student:</strong> Nitya Shree R (MT2026119) &nbsp;|&nbsp;
+      <strong>Course:</strong> CSE 513-B Enterprise Software Development
+    </p>
+  </div>
+
+  <h2>2a. Conceptual Design (UML Class Diagram)</h2>
+  <p>
+    Covering only the classes relevant to <strong>Faculty Disburse Salary (6.4)</strong> and
+    <strong>RBAC (Admin / Normal User)</strong> from the Academic-ERP specification:
+    <code>Department</code>, <code>Employee</code>, <code>EmployeeSalary</code>, and the <code>Role</code> enumeration.
+  </p>
+
+  <div class="diagram-box">
+    <svg width="700" height="330" viewBox="0 0 700 330" xmlns="http://www.w3.org/2000/svg">
+      <!-- Role Enum -->
+      <rect x="20" y="18" width="160" height="82" fill="#f8fafc" stroke="#334155" stroke-width="1.5" rx="4"/>
+      <line x1="20" y1="50" x2="180" y2="50" stroke="#334155" stroke-width="1.2"/>
+      <text x="100" y="33" text-anchor="middle" font-size="10" fill="#475569">&lt;&lt;enumeration&gt;&gt;</text>
+      <text x="100" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">Role</text>
+      <text x="32" y="69" font-size="11" fill="#0f172a">ADMIN</text>
+      <text x="32" y="87" font-size="11" fill="#0f172a">USER</text>
+
+      <!-- Department Class -->
+      <rect x="20" y="155" width="185" height="110" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8" rx="4"/>
+      <line x1="20" y1="185" x2="205" y2="185" stroke="#1d4ed8" stroke-width="1.2"/>
+      <text x="112" y="175" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e3a8a">Department</text>
+      <text x="30" y="205" font-size="11" fill="#0f172a">- department_id : Long</text>
+      <text x="30" y="224" font-size="11" fill="#0f172a">- name : String {unique}</text>
+      <text x="30" y="243" font-size="11" fill="#0f172a">- capacity : Integer</text>
+
+      <!-- Employee Class -->
+      <rect x="265" y="25" width="200" height="255" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8" rx="4"/>
+      <line x1="265" y1="55" x2="465" y2="55" stroke="#1d4ed8" stroke-width="1.2"/>
+      <text x="365" y="45" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e3a8a">Employee</text>
+      <text x="275" y="75" font-size="11" fill="#0f172a">- employee_id : Long</text>
+      <text x="275" y="95" font-size="11" fill="#0f172a">- first_name : String</text>
+      <text x="275" y="115" font-size="11" fill="#0f172a">- last_name : String</text>
+      <text x="275" y="135" font-size="11" fill="#0f172a">- email : String {unique}</text>
+      <text x="275" y="155" font-size="11" fill="#0f172a">- title : String</text>
+      <text x="275" y="175" font-size="11" fill="#0f172a">- photograph_path : String</text>
+      <text x="275" y="195" font-size="11" fill="#0f172a">- base_salary : Decimal</text>
+      <text x="275" y="215" font-size="11" fill="#0f172a">- role : Role</text>
+      <text x="275" y="235" font-size="11" fill="#0f172a">- is_active : Boolean</text>
+      <line x1="265" y1="248" x2="465" y2="248" stroke="#1d4ed8" stroke-width="1"/>
+      <text x="275" y="267" font-size="10.5" fill="#1e3a8a">+ getFullName() : String</text>
+
+      <!-- EmployeeSalary Class -->
+      <rect x="520" y="55" width="165" height="210" fill="#ecfdf5" stroke="#047857" stroke-width="1.8" rx="4"/>
+      <line x1="520" y1="85" x2="685" y2="85" stroke="#047857" stroke-width="1.2"/>
+      <text x="602" y="75" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#065f46">EmployeeSalary</text>
+      <text x="530" y="105" font-size="11" fill="#0f172a">- id : Long</text>
+      <text x="530" y="125" font-size="11" fill="#0f172a">- payment_date : Date</text>
+      <text x="530" y="145" font-size="11" fill="#0f172a">- pay_month : String</text>
+      <text x="530" y="165" font-size="11" fill="#0f172a">- amount : Decimal</text>
+      <text x="530" y="185" font-size="11" fill="#0f172a">- description : String</text>
+      <text x="530" y="205" font-size="11" fill="#0f172a">- created_at : Timestamp</text>
+      <text x="530" y="225" font-size="11" fill="#0f172a">- updated_at : Timestamp</text>
+
+      <!-- Association: Department 1 --- 0..* Employee -->
+      <line x1="205" y1="205" x2="265" y2="205" stroke="#0f172a" stroke-width="1.4"/>
+      <text x="212" y="198" font-size="10" fill="#0f172a">1</text>
+      <text x="242" y="198" font-size="10" fill="#0f172a">0..*</text>
+      <text x="235" y="222" text-anchor="middle" font-size="9.5" fill="#475569">works_in</text>
+
+      <!-- Association 1: Employee 1 --- 0..* EmployeeSalary (receives) -->
+      <line x1="465" y1="120" x2="520" y2="120" stroke="#0f172a" stroke-width="1.4"/>
+      <text x="472" y="113" font-size="10" fill="#0f172a">1</text>
+      <text x="498" y="113" font-size="10" fill="#0f172a">0..*</text>
+      <text x="492" y="135" text-anchor="middle" font-size="9.5" fill="#475569">receives</text>
+
+      <!-- Association 2: Employee 0..1 --- 0..* EmployeeSalary (disbursed_by) -->
+      <line x1="465" y1="210" x2="520" y2="210" stroke="#475569" stroke-width="1.4" stroke-dasharray="4,3"/>
+      <text x="470" y="203" font-size="10" fill="#475569">0..1</text>
+      <text x="498" y="203" font-size="10" fill="#475569">0..*</text>
+      <text x="492" y="225" text-anchor="middle" font-size="9" fill="#475569">disburses</text>
+    </svg>
+  </div>
+
+  <h2>2b. Logical Design (Object-Relational Mapping)</h2>
+  <p>Applying the standard OO-to-Relational Mapping rules covered in class:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Conceptual Construct</th>
+        <th>OR-Mapping Rule Applied</th>
+        <th>Resulting Relational Element</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Class <code>Department</code></td>
+        <td>Map class to table; add surrogate PK; add semantic <code>UNIQUE</code> &amp; <code>CHECK</code> constraints.</td>
+        <td><code>departments(<u>department_id</u>, name UNIQUE NOT NULL, capacity NOT NULL CHECK &gt; 0)</code></td>
+      </tr>
+      <tr>
+        <td>Class <code>Employee</code> + <code>Role</code></td>
+        <td>Map class to table with surrogate PK; map <code>Role</code> enum as constrained <code>VARCHAR</code>; unique email.</td>
+        <td><code>employees(<u>employee_id</u>, first_name, last_name, email UNIQUE, title, photograph_path, base_salary CHECK &gt; 0, role IN ('ADMIN','USER'), is_active)</code></td>
+      </tr>
+      <tr>
+        <td><code>Department (1) — (0..*) Employee</code></td>
+        <td>1:N association → place surrogate key of parent (<code>departments</code>) as <code>NOT NULL</code> FK in child (<code>employees</code>).</td>
+        <td><code>employees.department_id NOT NULL REFERENCES departments(department_id)</code></td>
+      </tr>
+      <tr>
+        <td>Class <code>EmployeeSalary</code></td>
+        <td>Map class to table with surrogate PK, audit timestamps, positive amount constraint, and composite uniqueness on <code>(employee_id, pay_month)</code>.</td>
+        <td><code>employee_salary(<u>id</u>, payment_date, pay_month, amount CHECK &gt; 0, description, created_at, updated_at, UNIQUE(employee_id, pay_month))</code></td>
+      </tr>
+      <tr>
+        <td><code>Employee (1) — (0..*) EmployeeSalary</code> (receives)</td>
+        <td>1:N association → place <code>employee_id</code> as <code>NOT NULL</code> FK in <code>employee_salary</code>.</td>
+        <td><code>employee_salary.employee_id NOT NULL REFERENCES employees(employee_id)</code></td>
+      </tr>
+      <tr>
+        <td><code>Employee (0..1) — (0..*) EmployeeSalary</code> (disburses)</td>
+        <td>0..1:N association → place nullable FK <code>disbursed_by</code> in <code>employee_salary</code> (<code>ON DELETE SET NULL</code>).</td>
+        <td><code>employee_salary.disbursed_by NULL REFERENCES employees(employee_id)</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-break"></div>
+
+  <h2>2c. Implementation Design (SQL Scripts)</h2>
+
+  <h3>1. <code>database/create_salary.sql</code></h3>
+  <pre>CREATE DATABASE IF NOT EXISTS academic_erp_salary
+    CHARACTER SET utf8mb4
+    COLLATE utf8mb4_unicode_ci;
+
+USE academic_erp_salary;
+
+CREATE TABLE IF NOT EXISTS departments (
+    department_id BIGINT AUTO_INCREMENT,
+    name          VARCHAR(100) NOT NULL,
+    capacity      INT NOT NULL,
+
+    CONSTRAINT pk_departments PRIMARY KEY (department_id),
+    CONSTRAINT uk_departments_name UNIQUE (name),
+    CONSTRAINT chk_departments_capacity CHECK (capacity &gt; 0)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS employees (
+    employee_id     BIGINT AUTO_INCREMENT,
+    first_name      VARCHAR(100) NOT NULL,
+    last_name       VARCHAR(100) NOT NULL,
+    email           VARCHAR(150) NOT NULL,
+    title           VARCHAR(100) NOT NULL,
+    photograph_path VARCHAR(255) NULL,
+    base_salary     DECIMAL(12, 2) NOT NULL,
+    role            VARCHAR(20) NOT NULL,
+    is_active       BOOLEAN NOT NULL DEFAULT TRUE,
+    department_id   BIGINT NOT NULL,
+
+    CONSTRAINT pk_employees PRIMARY KEY (employee_id),
+    CONSTRAINT uk_employees_email UNIQUE (email),
+    CONSTRAINT chk_employees_base_salary CHECK (base_salary &gt; 0),
+    CONSTRAINT chk_employees_role CHECK (role IN ('ADMIN', 'USER'))
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS employee_salary (
+    id            BIGINT AUTO_INCREMENT,
+    employee_id   BIGINT NOT NULL,
+    disbursed_by  BIGINT NULL,
+    payment_date  DATE NOT NULL,
+    pay_month     VARCHAR(7) NOT NULL,
+    amount        DECIMAL(12, 2) NOT NULL,
+    description   VARCHAR(255) NOT NULL,
+    created_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+    CONSTRAINT pk_employee_salary PRIMARY KEY (id),
+    CONSTRAINT chk_employee_salary_amount CHECK (amount &gt; 0)
+) ENGINE=InnoDB;</pre>
+
+  <h3>2. <code>database/alter_salary.sql</code></h3>
+  <pre>USE academic_erp_salary;
+
+ALTER TABLE employees
+    ADD CONSTRAINT fk_employees_department
+        FOREIGN KEY (department_id) REFERENCES departments (department_id)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT;
+
+ALTER TABLE employee_salary
+    ADD CONSTRAINT fk_salary_employee
+        FOREIGN KEY (employee_id) REFERENCES employees (employee_id)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT;
+
+ALTER TABLE employee_salary
+    ADD CONSTRAINT fk_salary_disbursed_by
+        FOREIGN KEY (disbursed_by) REFERENCES employees (employee_id)
+        ON UPDATE CASCADE
+        ON DELETE SET NULL;
+
+ALTER TABLE employee_salary
+    ADD CONSTRAINT uk_salary_employee_pay_month
+        UNIQUE (employee_id, pay_month);
+
+CREATE INDEX idx_employees_department ON employees (department_id);
+CREATE INDEX idx_salary_pay_month ON employee_salary (pay_month);
+CREATE INDEX idx_salary_payment_date ON employee_salary (payment_date);</pre>
+
+  <h3>3. <code>database/insert_salary.sql</code></h3>
+  <pre>USE academic_erp_salary;
+
+SET FOREIGN_KEY_CHECKS = 0;
+TRUNCATE TABLE employee_salary;
+TRUNCATE TABLE employees;
+TRUNCATE TABLE departments;
+SET FOREIGN_KEY_CHECKS = 1;
+
+INSERT INTO departments (department_id, name, capacity) VALUES
+    (1, 'Accounts', 15),
+    (2, 'Computer Science', 40),
+    (3, 'Electronics &amp; Communication', 35),
+    (4, 'Data Science', 25);
+
+INSERT INTO employees (employee_id, first_name, last_name, email, title, photograph_path, base_salary, role, is_active, department_id) VALUES
+    (1, 'Nitya', 'Shree', 'admin.accounts@iiitb.ac.in', 'Accounts Officer', '/avatars/accounts-admin.png', 95000.00, 'ADMIN', TRUE, 1),
+    (2, 'Asha', 'Rao', 'faculty.user@iiitb.ac.in', 'Associate Professor', '/avatars/asha-rao.png', 135000.00, 'USER', TRUE, 2),
+    (3, 'Vikram', 'Deshmukh', 'vikram.deshmukh@iiitb.ac.in', 'Professor', '/avatars/vikram.png', 175000.00, 'USER', TRUE, 2),
+    (4, 'Meera', 'Nair', 'meera.nair@iiitb.ac.in', 'Assistant Professor', '/avatars/meera.png', 110000.00, 'USER', TRUE, 3),
+    (5, 'Rohan', 'Kulkarni', 'rohan.kulkarni@iiitb.ac.in', 'Professor', '/avatars/rohan.png', 168000.00, 'USER', TRUE, 4),
+    (6, 'Priya', 'Menon', 'priya.menon@iiitb.ac.in', 'Assistant Professor', '/avatars/priya.png', 108000.00, 'USER', TRUE, 4),
+    (7, 'Siddharth', 'Iyer', 'siddharth.iyer@iiitb.ac.in', 'Visiting Professor', '/avatars/siddharth.png', 90000.00, 'USER', FALSE, 3);
+
+INSERT INTO employee_salary (employee_id, disbursed_by, payment_date, pay_month, amount, description) VALUES
+    (2, 1, '2026-10-31', '2026-10', 135000.00, 'Monthly Salary - October 2026'),
+    (3, 1, '2026-10-31', '2026-10', 175000.00, 'Monthly Salary - October 2026'),
+    (4, 1, '2026-10-31', '2026-10', 110000.00, 'Monthly Salary - October 2026'),
+    (5, 1, '2026-10-31', '2026-10', 168000.00, 'Monthly Salary - October 2026'),
+    (6, 1, '2026-10-31', '2026-10', 108000.00, 'Monthly Salary - October 2026'),
+    (2, 1, '2026-11-30', '2026-11', 135000.00, 'Monthly Salary - November 2026'),
+    (3, 1, '2026-11-30', '2026-11', 175000.00, 'Monthly Salary - November 2026'),
+    (5, 1, '2026-11-30', '2026-11', 173000.00, 'Monthly Salary - November 2026 (incl. research allowance)');</pre>
+
+</body>
+</html>
