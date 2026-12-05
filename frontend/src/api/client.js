@@ -2,7 +2,7 @@ const SESSION_KEY = 'academic_erp_salary_session';
 
 export function loadStoredSession() {
   try {
-    const raw = sessionStorage.getItem(SESSION_KEY);
+    const raw = localStorage.getItem(SESSION_KEY);
     return raw ? JSON.parse(raw) : null;
   } catch {
     return null;
@@ -10,11 +10,11 @@ export function loadStoredSession() {
 }
 
 export function saveStoredSession(session) {
-  sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+  localStorage.setItem(SESSION_KEY, JSON.stringify(session));
 }
 
 export function clearStoredSession() {
-  sessionStorage.removeItem(SESSION_KEY);
+  localStorage.removeItem(SESSION_KEY);
 }
 
 export class ApiClientError extends Error {

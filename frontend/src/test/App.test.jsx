@@ -5,7 +5,7 @@ import App from '../App';
 
 describe('Academic ERP Faculty Salary Frontend', () => {
   beforeEach(() => {
-    sessionStorage.clear();
+    localStorage.clear();
     vi.restoreAllMocks();
     window.history.pushState({}, '', '/');
   });
@@ -24,7 +24,7 @@ describe('Academic ERP Faculty Salary Frontend', () => {
   });
 
   it('blocks Normal USER from Admin console with 403 view', async () => {
-    sessionStorage.setItem(
+    localStorage.setItem(
       'academic_erp_salary_session',
       JSON.stringify({
         accessToken: 'jwt-user',
@@ -45,7 +45,7 @@ describe('Academic ERP Faculty Salary Frontend', () => {
   });
 
   it('allows Accounts ADMIN to view faculty and disburse selected salaries', async () => {
-    sessionStorage.setItem(
+    localStorage.setItem(
       'academic_erp_salary_session',
       JSON.stringify({
         accessToken: 'jwt-admin',
